@@ -3,6 +3,7 @@ static class ModuleInitializer
     [ModuleInitializer]
     public static void Init()
     {
+        VerifierSettings.AddExtraSettings(_ => _.OmitTrailingIndentSpace = true);
         VerifyPlaywright.Initialize();
         VerifierSettings.InitializePlugins();
         VerifierSettings.Inline(maxLines: 10, applyMaxLinesToExisting: true);
