@@ -9,6 +9,7 @@
     <link rel="preload" href="fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="fonts/ubuntu-mono.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="_framework/blazor.webassembly.js" as="script">
+    <link rel="stylesheet" href="_content/BlazorBoot/boot.css">
     <link rel="stylesheet" href="css/app.css">
     <title>SponsorCheck Setup Wizard — consumer</title>
   </head>
@@ -81,7 +82,10 @@
       <a href="" class="reload">Reload</a>
       <a class="dismiss">X</a>
     </div>
-    <script src="_framework/blazor.webassembly.js"></script>
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script src="blazor-boot-version.js"></script>
+    <script src="_content/BlazorBoot/boot.js"></script>
     <script src="js/interop.js"></script>
+    <script>BlazorBoot.start({ name: 'SponsorCheck' });</script>
   </body>
 </html>

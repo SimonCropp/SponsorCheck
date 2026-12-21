@@ -18,6 +18,7 @@
   <ItemGroup>
     <TrimmerRootDescriptor Include="ILLink.Descriptors.xml" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="BlazorBoot" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
     <PackageReference Include="RemoteZip" />
   </ItemGroup>
