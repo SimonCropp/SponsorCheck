@@ -37,6 +37,13 @@ jobs:
       - name: Build test project
         run: dotnet build src/SponsorCheck.Web.Tests --configuration Release
 
+      # Playwright's --with-deps runs apt-get update over every apt source on the image, and an error
+      # from any one of them stops the install, as a 403 from packages.microsoft.com once did.
+      # Chromium's dependencies come from the Ubuntu archives and nothing later in the job uses apt,
+      # so drop the Microsoft repo the image adds.
+      - name: Remove the Microsoft apt source
+        run: sudo find /etc/apt/sources.list.d -type f -exec grep -q packages.microsoft.com {} \; -print -delete
+
       - name: Install Playwright browser
         run: pwsh src/SponsorCheck.Web.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
 
