@@ -8,13 +8,16 @@ static class ModuleInitializer
         VerifierSettings.InitializePlugins();
         VerifierSettings.Inline(maxLines: 10, applyMaxLinesToExisting: true);
 
+        // Blazor emits <!--!--> markers around every rendered region, which outnumber the real markup and
+        // carry no information. Verify runs this kind of scrubber before the pretty print, which would
+        // otherwise read the one in the title as text, since a title cannot hold a comment.
+        VerifierSettings.ScrubReplace("html", "<!--!-->", "");
+
         // Playwright hands back the page markup as one long line, which makes a snapshot diff
         // unreadable and hides where a change actually landed. AngleSharp re-serializes it as an
-        // indented tree, so a diff points at the element that moved. The same pass drops Blazor's
-        // <!--!--> render markers, which outnumber the real markup and carry no information.
+        // indented tree, so a diff points at the element that moved.
         HtmlPrettyPrint.All(nodes =>
         {
-            ScrubBlazorMarkers(nodes);
             ScrubCaretHiding(nodes);
         });
 
@@ -35,33 +38,6 @@ static class ModuleInitializer
         // The author flow surfaces the current SponsorCheck version (generated from $(Version)) in
         // placeholders; scrub it so html screen snapshots survive version bumps.
         VerifierSettings.ScrubReplace("html", WizardDefaults.SponsorCheckVersion, "{SponsorCheckVersion}");
-    }
-
-    const string marker = "<!--!-->";
-
-    /// <summary>
-    /// Removes the <c>&lt;!--!--&gt;</c> markers Blazor emits around every rendered region. Inside
-    /// &lt;title&gt; the marker is text rather than a comment node, because title content is parsed
-    /// as raw text, so both forms are handled.
-    /// </summary>
-    static void ScrubBlazorMarkers(INodeList nodes)
-    {
-        // materialized since removing a node mutates the tree being walked
-        foreach (var comment in nodes.DescendantsAndSelf<IComment>().ToList())
-        {
-            if (comment.Data == "!")
-            {
-                comment.RemoveFromParent();
-            }
-        }
-
-        foreach (var text in nodes.DescendantsAndSelf<IText>())
-        {
-            if (text.Data.Contains(marker))
-            {
-                text.Data = text.Data.Replace(marker, "");
-            }
-        }
     }
 
     static Regex caretHiding = new(@"\s*caret-color\s*:\s*transparent\s*!\s*important\s*;?", RegexOptions.IgnoreCase);
