@@ -10,10 +10,12 @@
     <link rel="preload" href="css/app.css" as="style" />
     <link rel="preload" href="fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/ubuntu-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Filled in by the build. The link becomes one for each script the runtime starts with, as a module,
+         which it has to be below the import map for. -->
+    <script type="importmap"></script>
     <link rel="preload" id="webassembly" />
     <link rel="stylesheet" href="_content/BlazorBoot/boot.css" />
     <link rel="stylesheet" href="css/app.css" />
-    <script type="importmap"></script>
 </head>
 
 <body>
